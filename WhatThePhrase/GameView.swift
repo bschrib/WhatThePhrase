@@ -40,7 +40,6 @@ public struct GameView: View {
     @State private(set) var timeRemaining: Int = 60
     @State private var team1Score: Int = 0
     @State private var team2Score: Int = 0
-    @State private var hasGameStarted: Bool = false
     @State private var isLoading: Bool = false
     @State private var wordRequestId = UUID()
     @State private var wordRequestTask: Task<Void, Never>?
@@ -65,7 +64,6 @@ public struct GameView: View {
 
     private func startGame() {
         isGameRunning = true
-        hasGameStarted = true
         cancelWordRequest()
         requestManager.resetUsedWords()
         let now = Date()
@@ -123,14 +121,6 @@ public struct GameView: View {
     private func showFullDuration(_ duration: Int) {
         let now = Date()
         timeRemaining = RoundClock(duration: duration, now: now).remaining(at: now)
-    }
-
-    private func nextWord() {
-        guard isGameRunning else { return }
-        isLoading = true
-        Task {
-            await requestNextWord(category: selectedCategory ?? "")
-        }
     }
 
     private func pass() async {
