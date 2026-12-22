@@ -372,6 +372,7 @@ WhatThePhrase/
 │   ├── LaunchScreen.swift
 │   └── WhatThePhrase.swift     # App entry point
 ├── WhatThePhrase.xcodeproj/    # Xcode project
+├── WhatThePhraseTests/         # Unit tests
 ├── WhatThePhraseUITests/       # UI tests
 ├── fastlane/                   # Fastlane configuration
 │   ├── Fastfile                # Lane definitions
@@ -424,6 +425,15 @@ WhatThePhrase/
 ---
 
 ## Testing
+
+### Unit Tests
+
+Unit tests are in `WhatThePhraseTests/`. New files in that folder are compiled automatically:
+
+```bash
+xcodebuild test -project WhatThePhrase.xcodeproj -scheme WhatThePhrase \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:WhatThePhraseTests
+```
 
 ### UI Testing with Maestro
 
