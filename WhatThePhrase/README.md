@@ -21,7 +21,6 @@ WhatThePhrase/
 ├── AudioPlayerController.swift
 ├── LaunchScreen.swift
 ├── WhatThePhrase.swift # App entry point
-├── Info.plist          # App configuration
 └── GoogleService-Info.plist # Firebase configuration
 ```
 
@@ -50,6 +49,8 @@ Word lists are stored as JSON files in `Assets/WordLists/`:
 
 - `wordlists.json` - Standard word lists for regular play
 - `kids_wordlists.json` - Simplified word lists for Kids Mode
+- `wordbank.json` - Tag-based word bank merged into regular categories
+- `kids_wordbank.json` - Tag-based word bank for Kids Mode
 
 To add new categories or words, edit these JSON files following this format:
 

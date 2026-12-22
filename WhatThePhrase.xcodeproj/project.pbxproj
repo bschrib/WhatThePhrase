@@ -7,10 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		4009DE132A005E7700C448F6 /* AppIcon.png in Resources */ = {isa = PBXBuildFile; fileRef = 4009DE112A005E7700C448F6 /* AppIcon.png */; };
-		4009DE182A00616900C448F6 /* AppLaunchScreen.png in Resources */ = {isa = PBXBuildFile; fileRef = 4009DE172A00616900C448F6 /* AppLaunchScreen.png */; };
-		4009DE1B2A00AB9C00C448F6 /* AppLaunchScreen@1x.png in Resources */ = {isa = PBXBuildFile; fileRef = 4009DE192A00AB9C00C448F6 /* AppLaunchScreen@1x.png */; };
-		4009DE1C2A00AB9C00C448F6 /* AppLaunchScreen@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 4009DE1A2A00AB9C00C448F6 /* AppLaunchScreen@2x.png */; };
 		400AD9E029ED05EE0092B66D /* AudioPlayerController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 400AD9DF29ED05EE0092B66D /* AudioPlayerController.swift */; };
 		40424EFE29F088F8000178C0 /* WhatThePhraseUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40424EFD29F088F8000178C0 /* WhatThePhraseUITests.swift */; };
 		40424F0029F088F8000178C0 /* WhatThePhraseUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40424EFF29F088F8000178C0 /* WhatThePhraseUITestsLaunchTests.swift */; };
@@ -20,7 +16,6 @@
 		4064DD642A28EB52004282E7 /* SnapshotHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4064DD632A28EB52004282E7 /* SnapshotHelper.swift */; };
 		40653A7C29F46B9900CB96AB /* WhatThePhrase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40653A7B29F46B9900CB96AB /* WhatThePhrase.swift */; };
 		40653A7F29F4B94D00CB96AB /* LaunchScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40653A7E29F4B94D00CB96AB /* LaunchScreen.swift */; };
-		40653A8129F4BD1100CB96AB /* LaunchScreenHostingController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40653A8029F4BD1100CB96AB /* LaunchScreenHostingController.swift */; };
 		4080BA0229EE041000CC7642 /* wordlists.json in Resources */ = {isa = PBXBuildFile; fileRef = 4080BA0129EE041000CC7642 /* wordlists.json */; };
 		4080BA0529EE041200CC7642 /* wordbank.json in Resources */ = {isa = PBXBuildFile; fileRef = 4080BA0729EE041200CC7642 /* wordbank.json */; };
 		40A46DFD29EC4A2A00081BFF /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40A46DFC29EC4A2A00081BFF /* SettingsView.swift */; };
@@ -60,8 +55,6 @@
 		10A9B831FD1F4DCE355A4023 /* WhatThePhraseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WhatThePhraseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4009DE112A005E7700C448F6 /* AppIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppIcon.png; sourceTree = "<group>"; };
 		4009DE172A00616900C448F6 /* AppLaunchScreen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppLaunchScreen.png; sourceTree = "<group>"; };
-		4009DE192A00AB9C00C448F6 /* AppLaunchScreen@1x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppLaunchScreen@1x.png"; sourceTree = "<group>"; };
-		4009DE1A2A00AB9C00C448F6 /* AppLaunchScreen@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppLaunchScreen@2x.png"; sourceTree = "<group>"; };
 		400AD9DF29ED05EE0092B66D /* AudioPlayerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerController.swift; sourceTree = "<group>"; };
 		40424EFB29F088F8000178C0 /* WhatThePhraseUIScreenshotTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WhatThePhraseUIScreenshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		40424EFD29F088F8000178C0 /* WhatThePhraseUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatThePhraseUITests.swift; sourceTree = "<group>"; };
@@ -74,7 +67,6 @@
 		4064DD652A28FC23004282E7 /* WhatThePhraseScreenShots.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = WhatThePhraseScreenShots.xctestplan; sourceTree = "<group>"; };
 		40653A7B29F46B9900CB96AB /* WhatThePhrase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WhatThePhrase.swift; sourceTree = "<group>"; };
 		40653A7E29F4B94D00CB96AB /* LaunchScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreen.swift; sourceTree = "<group>"; };
-		40653A8029F4BD1100CB96AB /* LaunchScreenHostingController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchScreenHostingController.swift; sourceTree = "<group>"; };
 		4080BA0029EDFDFD00CC7642 /* generate_category_wordlists.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = generate_category_wordlists.py; sourceTree = "<group>"; };
 		4080BA0129EE041000CC7642 /* wordlists.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = wordlists.json; sourceTree = "<group>"; };
 		4080BA0729EE041200CC7642 /* wordbank.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = wordbank.json; sourceTree = "<group>"; };
@@ -173,7 +165,6 @@
 				405B0C2629EB95AC0001F479 /* Assets.xcassets */,
 				40653A7B29F46B9900CB96AB /* WhatThePhrase.swift */,
 				40653A7E29F4B94D00CB96AB /* LaunchScreen.swift */,
-				40653A8029F4BD1100CB96AB /* LaunchScreenHostingController.swift */,
 				40B33F9F2A09CA5D00E10CC2 /* FirebaseDelegate.swift */,
 				40B33F912A09C8A800E10CC2 /* GoogleService-Info.plist */,
 			);
@@ -210,8 +201,6 @@
 			isa = PBXGroup;
 			children = (
 				4009DE112A005E7700C448F6 /* AppIcon.png */,
-				4009DE192A00AB9C00C448F6 /* AppLaunchScreen@1x.png */,
-				4009DE1A2A00AB9C00C448F6 /* AppLaunchScreen@2x.png */,
 				4009DE172A00616900C448F6 /* AppLaunchScreen.png */,
 			);
 			path = Images;
@@ -362,11 +351,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4009DE132A005E7700C448F6 /* AppIcon.png in Resources */,
 				40B33F922A09C8A800E10CC2 /* GoogleService-Info.plist in Resources */,
-				4009DE182A00616900C448F6 /* AppLaunchScreen.png in Resources */,
-				4009DE1C2A00AB9C00C448F6 /* AppLaunchScreen@2x.png in Resources */,
-				4009DE1B2A00AB9C00C448F6 /* AppLaunchScreen@1x.png in Resources */,
 				40A46E0329EC562500081BFF /* buzz.wav in Resources */,
 				4080BA0229EE041000CC7642 /* wordlists.json in Resources */,
 				405B0C2729EB95AC0001F479 /* Assets.xcassets in Resources */,
@@ -425,7 +410,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				40653A7F29F4B94D00CB96AB /* LaunchScreen.swift in Sources */,
-				40653A8129F4BD1100CB96AB /* LaunchScreenHostingController.swift in Sources */,
 				400AD9E029ED05EE0092B66D /* AudioPlayerController.swift in Sources */,
 				405B0C2529EB95AB0001F479 /* ContentView.swift in Sources */,
 				40A46E0529EC562600081BFF /* InfoView.swift in Sources */,
