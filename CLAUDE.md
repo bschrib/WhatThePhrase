@@ -76,6 +76,24 @@ Before running `beta` or `release`:
 
 Release notes cannot be patched after a version goes live on the App Store — get them right before submitting.
 
+### Submitting a build that is already on TestFlight
+
+Every merge to `main` uploads a build, so a release can submit the build that was tested. `release` would build a new one. Version 2.2 was submitted this way, in two steps:
+
+```bash
+# Copy only release_notes.txt to <dir>/en-US/. key.json is fastlane's API key file: keep it outside the repo and delete it after
+bundle exec fastlane run upload_to_app_store api_key_path:key.json app_version:2.2 metadata_path:<dir> \
+  skip_binary_upload:true skip_screenshots:true submit_for_review:false force:true run_precheck_before_submit:false
+bundle exec fastlane run upload_to_app_store api_key_path:key.json app_version:2.2 build_number:108 metadata_path:<dir> \
+  skip_binary_upload:true skip_screenshots:true skip_metadata:true submit_for_review:true automatic_release:false force:true \
+  precheck_include_in_app_purchases:false
+```
+
+- App Store Connect copies the text, screenshots, categories and review contact from the last version
+- `subtitle.txt` and `secondary_category.txt` are empty here, but the live listing has values. Check the listing after any upload of the whole metadata folder
+- Apple adds age rating questions over time, and a submission fails until each one has an answer. `socialMedia` was answered "no" for 2.2
+- An approved version waits for a manual release in App Store Connect
+
 ### Screenshots
 
 ```bash
@@ -101,6 +119,11 @@ Run tests via XcodeBuildMCP `test_sim` or:
 ```bash
 bundle exec fastlane screenshots  # runs screenshot tests
 ```
+
+### Playing the app in a simulator by hand
+
+- A normal launch sends events to the production Firebase project. `FirebaseDelegate.swift` skips Firebase when a class named `XCTestCase` exists, so launch with a small dylib that defines one: `SIMCTL_CHILD_DYLD_INSERT_LIBRARIES=<dylib> xcrun simctl launch ...`
+- The console logs every word drawn. Capture it with `simctl launch --console-pty`
 
 ## Game Rules in Code
 
