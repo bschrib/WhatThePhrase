@@ -296,10 +296,12 @@ put ASC_KEY_RAW p8Key
 put MATCH_PASSWORD matchRepoPassword
 ```
 
-The last secret lets the runner read the private certificate repo. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for `bschrib/fastlane` only, with **Contents: Read-only**. Then run this and paste the token at the hidden prompt:
+The last secret lets the runner read the private certificate repo. It is a deploy key that can only read `bschrib/fastlane`:
 
 ```bash
-read -rs T; printf 'bschrib:%s' "$T" | base64 | gh secret set MATCH_GIT_BASIC_AUTHORIZATION --env testflight -R bschrib/WhatThePhrase; unset T
+K=$(mktemp -d); ssh-keygen -q -t ed25519 -N '' -C whatthephrase-ci -f "$K/key"
+gh repo deploy-key add "$K/key.pub" -R bschrib/fastlane --title 'WhatThePhrase GitHub Actions (read-only)'
+gh secret set MATCH_GIT_PRIVATE_KEY --env testflight -R bschrib/WhatThePhrase < "$K/key"; rm -r "$K"
 ```
 
 ### Before merging a change
