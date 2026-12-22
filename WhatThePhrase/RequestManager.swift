@@ -125,7 +125,17 @@ final class RequestManager: ObservableObject {
     var categories: [String] {
         return isKidsMode ? kidsCategories : regularCategories
     }
-    
+
+    // Never offered in kids mode, whichever list they come from (lowercase)
+    private static let alcoholicDrinks: Set<String> = ["beer", "wine", "rum", "whiskey"]
+
+    /// Removes alcoholic drinks from every category, ignoring letter case
+    static func removingAlcohol(from wordlists: [String: [String]]) -> [String: [String]] {
+        return wordlists.mapValues { words in
+            words.filter { !alcoholicDrinks.contains($0.lowercased()) }
+        }
+    }
+
     /// Loads word bank JSON (tag-based word collection)
     private func loadWordBank(named overrideFilename: String? = nil) -> [String: [String]]? {
         let filename = overrideFilename ?? (isKidsMode ? "kids_wordbank" : "wordbank")
@@ -248,7 +258,7 @@ final class RequestManager: ObservableObject {
             }
             
             // Load word bank and merge based on difficulty
-            let mergedWordlists: [String: [String]]
+            var mergedWordlists: [String: [String]]
             if isKidsMode && kidsDifficulty == .easy {
                 // Easy: base words only, no word bank merge
                 var easyWordlists = baseWordlists
@@ -293,7 +303,11 @@ final class RequestManager: ObservableObject {
                 let wordBank = loadWordBank()
                 mergedWordlists = mergeWordlistsWithBank(baseWordlists: baseWordlists, wordBank: wordBank)
             }
-            
+
+            if isKidsMode {
+                mergedWordlists = Self.removingAlcohol(from: mergedWordlists)
+            }
+
             // Log each category and word count
             print("📊 Loaded categories and word counts (after merge):")
             for (category, words) in mergedWordlists.sorted(by: { $0.key < $1.key }) {
