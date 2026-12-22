@@ -1,6 +1,26 @@
 import SwiftUI
 import AVFoundation
 
+/// Tracks a round against the wall clock, so missed timer ticks don't stretch it.
+struct RoundClock {
+    private let duration: Int
+    private let deadline: Date
+
+    init(duration: Int, now: Date) {
+        self.duration = duration > 0 ? duration : 60
+        self.deadline = now.addingTimeInterval(TimeInterval(self.duration))
+    }
+
+    func remaining(at now: Date) -> Int {
+        let seconds = Int(deadline.timeIntervalSince(now).rounded(.up))
+        return min(max(seconds, 0), duration)
+    }
+
+    func isOver(at now: Date) -> Bool {
+        remaining(at: now) == 0
+    }
+}
+
 public struct GameView: View {
     @Binding var showCategories: Bool
     @Binding var selectedCategory: String?
@@ -12,6 +32,8 @@ public struct GameView: View {
     @State private var currentWord: String = "TAP TO START"
     @State private var hasLoadedInitialWord = false
     @State private var timer: Timer? = nil
+    @State private var roundClock: RoundClock? = nil
+    @Environment(\.scenePhase) private var scenePhase
     @State private(set) var timeRemaining: Int = 60
     @State private var team1Score: Int = 0
     @State private var team2Score: Int = 0
@@ -43,7 +65,10 @@ public struct GameView: View {
         hasGameStarted = true
         cancelWordRequest()
         requestManager.resetUsedWords()
-        timeRemaining = timerDuration
+        let now = Date()
+        let clock = RoundClock(duration: timerDuration, now: now)
+        roundClock = clock
+        timeRemaining = clock.remaining(at: now)
         team1Score = 0
         team2Score = 0
         hasLoadedInitialWord = false
@@ -57,23 +82,44 @@ public struct GameView: View {
             await requestNextWord(category: selectedCategory ?? "")
         }
         
-        // Start the timer
-        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
-            timeRemaining -= 1
-            if timeRemaining == 0 {
-                playBuzzSound()
-                stopGame()
-                showAlert = true
-            }
+        // Start the timer in common modes so it keeps firing while the player scrolls
+        timer?.invalidate()
+        let newTimer = Timer(timeInterval: 0.1, repeats: true) { _ in
+            updateClock()
+        }
+        RunLoop.main.add(newTimer, forMode: .common)
+        timer = newTimer
+        UIApplication.shared.isIdleTimerDisabled = true
+    }
+
+    private func updateClock() {
+        guard isGameRunning, let clock = roundClock else { return }
+        let now = Date()
+        timeRemaining = clock.remaining(at: now)
+        if clock.isOver(at: now) {
+            stopGame()
         }
     }
 
     private func stopGame() {
-        isGameRunning = false
         showAlert = true
         playBuzzSound()
+        endRound()
+    }
+
+    /// Ends the round without any buzzer or alert.
+    private func endRound() {
+        isGameRunning = false
+        roundClock = nil
         timer?.invalidate()
+        timer = nil
+        UIApplication.shared.isIdleTimerDisabled = false
         cancelWordRequest()
+    }
+
+    private func showFullDuration(_ duration: Int) {
+        let now = Date()
+        timeRemaining = RoundClock(duration: duration, now: now).remaining(at: now)
     }
 
     private func nextWord() {
@@ -372,14 +418,19 @@ public struct GameView: View {
                          dismissButton: .default(Text("OK")))
         }
         .onAppear {
-            timeRemaining = timerDuration
+            showFullDuration(timerDuration)
             // Don't load words here - wait for game to start
         }
         .onChange(of: timerDuration) { oldValue, newValue in
-            timeRemaining = newValue
+            showFullDuration(newValue)
+        }
+        .onChange(of: scenePhase) { oldValue, newValue in
+            if newValue == .active {
+                updateClock()
+            }
         }
         .onDisappear {
-            cancelWordRequest()
+            endRound()
         }
     }
 }
