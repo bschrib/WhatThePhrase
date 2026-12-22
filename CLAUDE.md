@@ -117,7 +117,11 @@ SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.s
 
 ## CI/CD
 
-Codemagic is configured (`codemagic.yaml`) but currently broken. Use local fastlane lanes for deployment.
+`.github/workflows/testflight.yml` runs the unit tests on pull requests. On a push to `main` it also runs the `beta` lane, so a merge ships to TestFlight. Update the release notes, and the marketing version if needed, in the same pull request. Setup is in the README.
+
+- The upload job uses the `testflight` environment, limited to `main`. Never give a `pull_request` job an environment or secrets: this repo is public
+- App Store releases stay manual: run the `release` lane locally
+- `DEVELOPER_DIR` in the workflow pins the Xcode version. GitHub removes old versions from its runners, so move it when you upgrade Xcode
 
 ## Project Structure
 

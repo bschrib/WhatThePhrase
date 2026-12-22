@@ -17,10 +17,7 @@ A fun and engaging word guessing game for iOS, perfect for parties, family gathe
   - [Publishing to TestFlight](#publishing-to-testflight)
   - [Publishing to the App Store](#publishing-to-the-app-store)
   - [Code Signing with Match](#code-signing-with-match)
-- [Codemagic CI/CD](#codemagic-cicd)
-  - [Available Workflows](#available-workflows)
-  - [Setting Up Codemagic](#setting-up-codemagic)
-  - [Environment Variables](#environment-variables)
+- [Automatic TestFlight Deploys](#automatic-testflight-deploys)
 - [Project Structure](#project-structure)
 - [Customization](#customization)
 - [Testing](#testing)
@@ -277,70 +274,38 @@ bundle exec fastlane match development
 
 ---
 
-## Codemagic CI/CD
+## Automatic TestFlight Deploys
 
-> **Not working.** No Codemagic build has run on this repository's pull requests or `main`. Deploy with local fastlane instead. The rest of this section describes what `codemagic.yaml` was written to do.
+`.github/workflows/testflight.yml` runs the unit tests on every pull request. On a push to `main` it runs them again, then runs `fastlane beta`. Pushes that only change Markdown files are skipped. It never submits to the App Store.
 
-This project includes [Codemagic](https://codemagic.io/) configuration for automated builds and deployments. The configuration is defined in `codemagic.yaml`.
+The upload job uses the GitHub environment `testflight`, which only `main` may use. Pull requests cannot reach its secrets.
 
-### Available Workflows
+### One-time setup
 
-| Workflow | Trigger | Description |
-|----------|---------|-------------|
-| `ios-develop` | Pull Requests | Builds the app for development/testing |
-| `ios-beta` | Push to `main` or `release/*` | Builds and deploys to TestFlight |
-| `ios-release` | Tags matching `v*` | Builds and submits to App Store |
-| `ios-fastlane-beta` | Push to `fastlane-beta` | Alternative beta workflow using Fastlane |
-
-### Setting Up Codemagic
-
-1. **Connect your repository** to Codemagic at [codemagic.io](https://codemagic.io/)
-
-2. **Configure environment variable groups** in Codemagic settings:
-
-   - `app_store_credentials` - App Store Connect API credentials
-   - `match_credentials` - Fastlane Match credentials (if using Match)
-   - `fastlane_credentials` - Fastlane-specific credentials (for Fastlane workflow)
-
-3. **Set up code signing** in Codemagic:
-   - Go to your app settings → Code signing → iOS
-   - Upload your certificates and provisioning profiles, OR
-   - Use automatic code signing with App Store Connect API
-
-### Environment Variables
-
-Create these environment variable groups in Codemagic:
-
-#### `app_store_credentials`
-| Variable | Description |
-|----------|-------------|
-| `APP_STORE_CONNECT_KEY_IDENTIFIER` | App Store Connect API Key ID |
-| `APP_STORE_CONNECT_ISSUER_ID` | App Store Connect Issuer ID |
-| `APP_STORE_CONNECT_PRIVATE_KEY` | App Store Connect API Private Key (`.p8` contents) |
-
-#### `match_credentials` (if using Fastlane Match)
-| Variable | Description |
-|----------|-------------|
-| `MATCH_PASSWORD` | Password for Match certificate encryption |
-| `MATCH_GIT_BASIC_AUTHORIZATION` | Base64-encoded `username:token` for Match git repo |
-
-#### `fastlane_credentials` (for Fastlane workflow)
-| Variable | Description |
-|----------|-------------|
-| `FASTLANE_USER` | Apple ID email |
-| `FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD` | App-specific password |
-
-### Triggering Builds
-
-- **Pull Requests**: Automatically triggers `ios-develop` workflow
-- **Push to main**: Automatically triggers `ios-beta` workflow (TestFlight)
-- **Create a tag**: Tag with `v1.2.3` format triggers `ios-release` workflow (App Store)
+Run these on a Mac that is signed in to `gh` and `op`. No secret value is printed.
 
 ```bash
-# Example: Create a release
-git tag v1.2.0
-git push origin v1.2.0
+R=bschrib/WhatThePhrase
+gh api -X PUT repos/$R/environments/testflight --input - <<< '{"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}'
+gh api -X POST repos/$R/environments/testflight/deployment-branch-policies -f name=main -f type=branch
+
+put() { op read --account=3W2HMD2KKRGNBNJI3UD2NQ726A "op://production/fastlaneAppleAppPassword/$2" | gh secret set "$1" --env testflight -R $R; }
+put ASC_KEY_ID keyId
+put ASC_ISSUER_ID issuerId
+put ASC_KEY_RAW p8Key
+put MATCH_PASSWORD matchRepoPassword
 ```
+
+The last secret lets the runner read the private certificate repo. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new) for `bschrib/fastlane` only, with **Contents: Read-only**. Then run this and paste the token at the hidden prompt:
+
+```bash
+read -rs T; printf 'bschrib:%s' "$T" | base64 | gh secret set MATCH_GIT_BASIC_AUTHORIZATION --env testflight -R bschrib/WhatThePhrase; unset T
+```
+
+### Before merging a change
+
+- Update `fastlane/metadata/en-US/release_notes.txt`
+- Raise `MARKETING_VERSION` if the current one is already live on the App Store. Otherwise the upload fails
 
 ---
 
@@ -374,12 +339,12 @@ WhatThePhrase/
 │   ├── metadata/               # App Store metadata and release notes
 │   └── README.md               # Auto-generated fastlane docs
 ├── screenshots/                # App Store screenshots
+├── .github/workflows/          # Unit tests and TestFlight deploys
 ├── .maestro/                   # Maestro UI testing flows
 ├── Gemfile                     # Ruby dependencies
 ├── Gemfile.lock                # Locked gem versions
 ├── .ruby-version               # Ruby version (3.2.10)
-├── fastlane.op                 # 1Password environment file
-└── codemagic.yaml              # Codemagic CI/CD configuration
+└── fastlane.op                 # 1Password environment file
 ```
 
 ### Key Files
