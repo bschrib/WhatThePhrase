@@ -19,6 +19,9 @@ platform :ios do
 
   desc "Push a new beta build to TestFlight"
   lane :beta do
+    # On CI: temporary keychain, and match may not create certificates. No effect locally
+    setup_ci
+
     api_key = load_asc_api_key
 
     # Sync certificates

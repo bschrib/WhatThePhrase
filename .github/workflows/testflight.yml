@@ -1,0 +1,66 @@
+name: TestFlight
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # dwarf: no debug symbols, so nothing is uploaded to Firebase
+      - name: Unit tests
+        run: |
+          xcodebuild test -project WhatThePhrase.xcodeproj -scheme WhatThePhrase \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.2' \
+            -only-testing:WhatThePhraseTests \
+            CODE_SIGNING_ALLOWED=NO DEBUG_INFORMATION_FORMAT=dwarf
+
+  beta:
+    # Pull requests never reach the job that holds the secrets
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: xcode-27
+    timeout-minutes: 90
+    environment: testflight
+    concurrency: testflight
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          bundler-cache: true
+      - name: Upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_RAW: ${{ secrets.ASC_KEY_RAW }}
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          # Read-only deploy key on the private certificate repo
+          MATCH_GIT_URL: git@github.com:bschrib/fastlane.git
+          MATCH_GIT_PRIVATE_KEY: ${{ secrets.MATCH_GIT_PRIVATE_KEY }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >> ~/.ssh/known_hosts
+          export ASC_KEY_PATH="$RUNNER_TEMP/asc_key.p8"
+          trap 'rm -f "$ASC_KEY_PATH"' EXIT
+          # 1Password drops the key's line breaks. Put them back
+          echo "$ASC_KEY_RAW" \
+            | sed 's/-----BEGIN PRIVATE KEY----- /-----BEGIN PRIVATE KEY-----\n/' \
+            | sed 's/ -----END PRIVATE KEY-----/\n-----END PRIVATE KEY-----/' \
+            | fold -w 64 > "$ASC_KEY_PATH"
+          bundle exec fastlane beta
