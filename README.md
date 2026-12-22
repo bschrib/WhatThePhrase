@@ -402,7 +402,7 @@ This project includes [Maestro](https://maestro.mobile.dev/) flows for UI testin
 curl -Ls "https://get.maestro.mobile.dev" | bash
 
 # Run the test flow
-maestro test .maestro/flow.yaml
+maestro test .maestro/kids_difficulty_flow.yaml
 ```
 
 ### Xcode UI Tests
