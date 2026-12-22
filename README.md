@@ -45,7 +45,7 @@ A fun and engaging word guessing game for iOS, perfect for parties, family gathe
 ## Requirements
 
 ### For Playing the App
-- iOS 15.0+
+- iOS 18.6+
 - iPhone or iPad
 
 ### For Development
@@ -194,43 +194,34 @@ This project uses **Ruby 3.2.10** managed via rbenv. This ensures consistent Rub
 
 ### Publishing to TestFlight
 
-This project uses **1Password CLI** to securely inject the `FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD` environment variable. This avoids storing sensitive credentials in plain text.
+This project uses **1Password CLI** to load the App Store Connect API key and the Match password. This avoids storing sensitive credentials in plain text.
 
 #### Prerequisites
 
-1. **Create an App-Specific Password**
-   - Go to [appleid.apple.com](https://appleid.apple.com)
-   - Sign in and navigate to Security > App-Specific Passwords
-   - Generate a new password for "Fastlane"
-
-2. **Store in 1Password**
-   - Create an item in 1Password named `fastlaneAppleAppPassword` in your `production` vault
-   - Store the app-specific password in the `password` field
-
-3. **Verify 1Password CLI is authenticated**
-   ```bash
-   op signin
-   ```
+1. The `fastlaneAppleAppPassword` item in the 1Password `production` vault, with the fields listed in `fastlane.op`
+2. An authenticated 1Password CLI: `op signin`
+3. Release notes in `fastlane/metadata/en-US/release_notes.txt`. TestFlight shows them as "What to Test"
+4. A `MARKETING_VERSION` higher than the version live on the App Store. Apple closes a version once it is released
 
 #### Deploy to TestFlight
 
+`op run` alone is not enough: the API key must first be written to a temporary file. Follow "Deploy Workflow" in [CLAUDE.md](CLAUDE.md), which ends in:
+
 ```bash
-op run --env-file=fastlane.op -- bundle exec fastlane beta
+bundle exec fastlane beta
 ```
 
 This command:
-1. Reads the `fastlane.op` file which references `op://production/fastlaneAppleAppPassword/password`
-2. 1Password CLI injects the password as `FASTLANE_APPLE_APPLICATION_SPECIFIC_PASSWORD`
-3. Fastlane syncs certificates via Match
-4. Builds the app with an incremented build number
-5. Uploads to TestFlight
+1. Syncs certificates via Match
+2. Builds the app with the next free build number
+3. Uploads to TestFlight and waits until Apple has processed the build
 
 ### Publishing to the App Store
 
-For a full App Store release:
+For a full App Store release, load the credentials the same way, then:
 
 ```bash
-op run --env-file=fastlane.op -- bundle exec fastlane release
+bundle exec fastlane release
 ```
 
 This will:
@@ -287,6 +278,8 @@ bundle exec fastlane match development
 ---
 
 ## Codemagic CI/CD
+
+> **Not working.** No Codemagic build has run on this repository's pull requests or `main`. Deploy with local fastlane instead. The rest of this section describes what `codemagic.yaml` was written to do.
 
 This project includes [Codemagic](https://codemagic.io/) configuration for automated builds and deployments. The configuration is defined in `codemagic.yaml`.
 
@@ -378,8 +371,8 @@ WhatThePhrase/
 │   ├── Fastfile                # Lane definitions
 │   ├── Appfile                 # App identifiers and team IDs
 │   ├── Matchfile               # Code signing configuration
+│   ├── metadata/               # App Store metadata and release notes
 │   └── README.md               # Auto-generated fastlane docs
-├── metadata/                   # App Store metadata
 ├── screenshots/                # App Store screenshots
 ├── .maestro/                   # Maestro UI testing flows
 ├── Gemfile                     # Ruby dependencies
