@@ -251,7 +251,15 @@ final class RequestManager: ObservableObject {
             let mergedWordlists: [String: [String]]
             if isKidsMode && kidsDifficulty == .easy {
                 // Easy: base words only, no word bank merge
-                mergedWordlists = baseWordlists
+                var easyWordlists = baseWordlists
+                if let randomBaseWords = baseWordlists["Random"] {
+                    var randomWords = Set(randomBaseWords)
+                    for (category, words) in baseWordlists where category != "Random" {
+                        randomWords.formUnion(words)
+                    }
+                    easyWordlists["Random"] = Array(randomWords).sorted()
+                }
+                mergedWordlists = easyWordlists
             } else if isKidsMode && kidsDifficulty == .hard {
                 // Hard: kids base + kids wordbank + regular wordbank for extra challenge
                 let kidsWordBank = loadWordBank()
@@ -293,10 +301,7 @@ final class RequestManager: ObservableObject {
                 let addedCount = words.count - baseCount
                 print("   - \(category): \(words.count) words (\(baseCount) base + \(addedCount) from word bank))")
                 if words.isEmpty {
-                    print("⚠️ Category '\(category)' has no words - using fallback")
-                    cachedWordlists = fallbackWordlists
-                    cachedMode = isKidsMode
-                    return fallbackWordlists
+                    print("⚠️ Category '\(category)' has no words")
                 }
             }
             
