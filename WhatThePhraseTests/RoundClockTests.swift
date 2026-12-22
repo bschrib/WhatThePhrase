@@ -19,6 +19,14 @@ final class RoundClockTests: XCTestCase {
         XCTAssertTrue(clock.isOver(at: start.addingTimeInterval(30)))
     }
 
+    func testHugeDurationIsCapped() {
+        let clock = RoundClock(duration: Int.max, now: start)
+        XCTAssertEqual(clock.remaining(at: start), 3600)
+        XCTAssertFalse(clock.isOver(at: start))
+        XCTAssertTrue(clock.isOver(at: start.addingTimeInterval(3600)))
+        XCTAssertEqual(RoundClock(duration: 3601, now: start).remaining(at: start), 3600)
+    }
+
     func testNonPositiveDurationUsesDefault() {
         XCTAssertEqual(RoundClock(duration: 0, now: start).remaining(at: start), 60)
         XCTAssertEqual(RoundClock(duration: -5, now: start).remaining(at: start), 60)
