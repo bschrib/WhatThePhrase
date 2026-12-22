@@ -136,6 +136,19 @@ final class RequestManager: ObservableObject {
         }
     }
 
+    /// Keeps one entry per word in each category, ignoring letter case.
+    /// The game shows words in capitals, so which spelling survives only needs to be consistent.
+    static func removingCaseDuplicates(from wordlists: [String: [String]]) -> [String: [String]] {
+        return wordlists.mapValues { words in
+            var seen = Set<String>()
+            // Sorted first so the same spelling wins whatever order the words arrive in
+            let kept = Set(words.sorted().filter { seen.insert($0.lowercased()).inserted })
+            // Filter the original list to preserve its order
+            var added = Set<String>()
+            return words.filter { kept.contains($0) && added.insert($0).inserted }
+        }
+    }
+
     /// Loads word bank JSON (tag-based word collection)
     private func loadWordBank(named overrideFilename: String? = nil) -> [String: [String]]? {
         let filename = overrideFilename ?? (isKidsMode ? "kids_wordbank" : "wordbank")
@@ -307,6 +320,7 @@ final class RequestManager: ObservableObject {
             if isKidsMode {
                 mergedWordlists = Self.removingAlcohol(from: mergedWordlists)
             }
+            mergedWordlists = Self.removingCaseDuplicates(from: mergedWordlists)
 
             // Log each category and word count
             print("📊 Loaded categories and word counts (after merge):")
