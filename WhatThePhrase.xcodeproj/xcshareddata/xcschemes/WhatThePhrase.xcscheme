@@ -49,6 +49,16 @@
                ReferencedContainer = "container:WhatThePhrase.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "ED704CF00095EA727AC9ED8A"
+               BuildableName = "WhatThePhraseTests.xctest"
+               BlueprintName = "WhatThePhraseTests"
+               ReferencedContainer = "container:WhatThePhrase.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
