@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -47,9 +47,17 @@
 			remoteGlobalIDString = 405B0C1E29EB95AB0001F479;
 			remoteInfo = WhatThePhrase;
 		};
+		409DF054437795826F447425 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 405B0C1729EB95AB0001F479 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 405B0C1E29EB95AB0001F479;
+			remoteInfo = WhatThePhrase;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		10A9B831FD1F4DCE355A4023 /* WhatThePhraseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WhatThePhraseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4009DE112A005E7700C448F6 /* AppIcon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppIcon.png; sourceTree = "<group>"; };
 		4009DE172A00616900C448F6 /* AppLaunchScreen.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = AppLaunchScreen.png; sourceTree = "<group>"; };
 		4009DE192A00AB9C00C448F6 /* AppLaunchScreen@1x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "AppLaunchScreen@1x.png"; sourceTree = "<group>"; };
@@ -80,7 +88,24 @@
 		F51D6BD72DEFB026007C767C /* kids_wordbank.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = kids_wordbank.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C47A47445C61FE35BD103F63 /* WhatThePhraseTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = WhatThePhraseTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
+		1EB27CF5D748192BDA0E69B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		40424EF829F088F8000178C0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -120,6 +145,7 @@
 				405B0C2129EB95AB0001F479 /* WhatThePhrase */,
 				40424EFC29F088F8000178C0 /* WhatThePhraseUITests */,
 				405B0C2029EB95AB0001F479 /* Products */,
+				C47A47445C61FE35BD103F63 /* WhatThePhraseTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -128,6 +154,7 @@
 			children = (
 				405B0C1F29EB95AB0001F479 /* WhatThePhrase.app */,
 				40424EFB29F088F8000178C0 /* WhatThePhraseUIScreenshotTests.xctest */,
+				10A9B831FD1F4DCE355A4023 /* WhatThePhraseTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -255,6 +282,27 @@
 			productReference = 405B0C1F29EB95AB0001F479 /* WhatThePhrase.app */;
 			productType = "com.apple.product-type.application";
 		};
+		ED704CF00095EA727AC9ED8A /* WhatThePhraseTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F8AEC0F62E5F98298BCB40E6 /* Build configuration list for PBXNativeTarget "WhatThePhraseTests" */;
+			buildPhases = (
+				55CE0CC4A08664B43F4AD21B /* Sources */,
+				1EB27CF5D748192BDA0E69B6 /* Frameworks */,
+				64E2369EBA4675019DB2FEB2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				33A3D2CD6E75C1EDF619ED20 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C47A47445C61FE35BD103F63 /* WhatThePhraseTests */,
+			);
+			name = WhatThePhraseTests;
+			productName = WhatThePhraseTests;
+			productReference = 10A9B831FD1F4DCE355A4023 /* WhatThePhraseTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -271,6 +319,10 @@
 					};
 					405B0C1E29EB95AB0001F479 = {
 						CreatedOnToolsVersion = 14.3;
+					};
+					ED704CF00095EA727AC9ED8A = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = 405B0C1E29EB95AB0001F479;
 					};
 				};
 			};
@@ -292,6 +344,7 @@
 			targets = (
 				405B0C1E29EB95AB0001F479 /* WhatThePhrase */,
 				40424EFA29F088F8000178C0 /* WhatThePhraseUIScreenshotTests */,
+				ED704CF00095EA727AC9ED8A /* WhatThePhraseTests */,
 			);
 		};
 /* End PBXProject section */
@@ -320,6 +373,13 @@
 				F51D6BD52DEFB024007C767C /* kids_wordlists.json in Resources */,
 				4080BA0529EE041200CC7642 /* wordbank.json in Resources */,
 				F51D6BD82DEFB026007C767C /* kids_wordbank.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		64E2369EBA4675019DB2FEB2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -377,9 +437,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		55CE0CC4A08664B43F4AD21B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		33A3D2CD6E75C1EDF619ED20 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = WhatThePhrase;
+			target = 405B0C1E29EB95AB0001F479 /* WhatThePhrase */;
+			targetProxy = 409DF054437795826F447425 /* PBXContainerItemProxy */;
+		};
 		40424F0229F088F8000178C0 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 405B0C1E29EB95AB0001F479 /* WhatThePhrase */;
@@ -388,6 +461,21 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		19DCE61426E3A78606BC0022 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.roguedeveloper.WhatThePhraseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WhatThePhrase.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WhatThePhrase";
+			};
+			name = Debug;
+		};
 		40424F0329F088F8000178C0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -564,6 +652,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = E328JY49Z9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.trivia-games";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -602,6 +691,7 @@
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = E328JY49Z9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.trivia-games";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -624,6 +714,21 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		F5353FD86980206AF9F7ED2B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				PRODUCT_BUNDLE_IDENTIFIER = com.roguedeveloper.WhatThePhraseTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/WhatThePhrase.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/WhatThePhrase";
 			};
 			name = Release;
 		};
@@ -653,6 +758,15 @@
 			buildConfigurations = (
 				405B0C2E29EB95AC0001F479 /* Debug */,
 				405B0C2F29EB95AC0001F479 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F8AEC0F62E5F98298BCB40E6 /* Build configuration list for PBXNativeTarget "WhatThePhraseTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5353FD86980206AF9F7ED2B /* Release */,
+				19DCE61426E3A78606BC0022 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -90,6 +90,8 @@ bundle exec fastlane upload_screenshots   # uploads to App Store Connect (overwr
 
 ## Testing
 
+- **Unit tests**: `WhatThePhraseTests/`, run with `xcodebuild test ... -only-testing:WhatThePhraseTests`. New files there are compiled automatically. New app source files must be added to the Xcode project
+- **Firebase stays off in unit tests** (`FirebaseDelegate.swift`), so they send nothing to production analytics
 - **XCUITest**: `WhatThePhraseUITests/` — UI tests including screenshot generation
 - **Maestro**: `.maestro/` — smoke tests for basic flows
 - **Scheme**: `WhatThePhraseScreenShots` for screenshot tests, `WhatThePhrase` for app builds
@@ -99,6 +101,12 @@ Run tests via XcodeBuildMCP `test_sim` or:
 ```bash
 bundle exec fastlane screenshots  # runs screenshot tests
 ```
+
+## Game Rules in Code
+
+- `RoundClock` in `GameView.swift` counts against a real deadline. Do not count timer ticks: they stop while the player scrolls and in the background
+- Rounds last 1 to 3600 seconds. 0 or less means 60
+- Kids mode removes the words in `alcoholicDrinks` (`RequestManager.swift`) from every list. Add new ones there
 
 ## Git / SSH
 
@@ -115,6 +123,7 @@ Codemagic is configured (`codemagic.yaml`) but currently broken. Use local fastl
 
 - `WhatThePhrase/` — main app source (SwiftUI)
 - `WhatThePhrase/Assets/WordLists/` — bundled JSON word lists
+- `WhatThePhraseTests/` — unit tests
 - `WhatThePhraseUITests/` — XCUITest suite
 - `fastlane/` — Fastfile, Snapfile, SnapshotHelper
 - `.maestro/` — Maestro UI test flows

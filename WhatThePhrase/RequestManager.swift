@@ -125,7 +125,30 @@ final class RequestManager: ObservableObject {
     var categories: [String] {
         return isKidsMode ? kidsCategories : regularCategories
     }
-    
+
+    // Never offered in kids mode, whichever list they come from (lowercase)
+    private static let alcoholicDrinks: Set<String> = ["beer", "wine", "rum", "whiskey"]
+
+    /// Removes alcoholic drinks from every category, ignoring letter case
+    static func removingAlcohol(from wordlists: [String: [String]]) -> [String: [String]] {
+        return wordlists.mapValues { words in
+            words.filter { !alcoholicDrinks.contains($0.lowercased()) }
+        }
+    }
+
+    /// Keeps one entry per word in each category, ignoring letter case.
+    /// The game shows words in capitals, so which spelling survives only needs to be consistent.
+    static func removingCaseDuplicates(from wordlists: [String: [String]]) -> [String: [String]] {
+        return wordlists.mapValues { words in
+            var seen = Set<String>()
+            // Sorted first so the same spelling wins whatever order the words arrive in
+            let kept = Set(words.sorted().filter { seen.insert($0.lowercased()).inserted })
+            // Filter the original list to preserve its order
+            var added = Set<String>()
+            return words.filter { kept.contains($0) && added.insert($0).inserted }
+        }
+    }
+
     /// Loads word bank JSON (tag-based word collection)
     private func loadWordBank(named overrideFilename: String? = nil) -> [String: [String]]? {
         let filename = overrideFilename ?? (isKidsMode ? "kids_wordbank" : "wordbank")
@@ -248,10 +271,18 @@ final class RequestManager: ObservableObject {
             }
             
             // Load word bank and merge based on difficulty
-            let mergedWordlists: [String: [String]]
+            var mergedWordlists: [String: [String]]
             if isKidsMode && kidsDifficulty == .easy {
                 // Easy: base words only, no word bank merge
-                mergedWordlists = baseWordlists
+                var easyWordlists = baseWordlists
+                if let randomBaseWords = baseWordlists["Random"] {
+                    var randomWords = Set(randomBaseWords)
+                    for (category, words) in baseWordlists where category != "Random" {
+                        randomWords.formUnion(words)
+                    }
+                    easyWordlists["Random"] = Array(randomWords).sorted()
+                }
+                mergedWordlists = easyWordlists
             } else if isKidsMode && kidsDifficulty == .hard {
                 // Hard: kids base + kids wordbank + regular wordbank for extra challenge
                 let kidsWordBank = loadWordBank()
@@ -285,7 +316,12 @@ final class RequestManager: ObservableObject {
                 let wordBank = loadWordBank()
                 mergedWordlists = mergeWordlistsWithBank(baseWordlists: baseWordlists, wordBank: wordBank)
             }
-            
+
+            if isKidsMode {
+                mergedWordlists = Self.removingAlcohol(from: mergedWordlists)
+            }
+            mergedWordlists = Self.removingCaseDuplicates(from: mergedWordlists)
+
             // Log each category and word count
             print("📊 Loaded categories and word counts (after merge):")
             for (category, words) in mergedWordlists.sorted(by: { $0.key < $1.key }) {
@@ -293,10 +329,7 @@ final class RequestManager: ObservableObject {
                 let addedCount = words.count - baseCount
                 print("   - \(category): \(words.count) words (\(baseCount) base + \(addedCount) from word bank))")
                 if words.isEmpty {
-                    print("⚠️ Category '\(category)' has no words - using fallback")
-                    cachedWordlists = fallbackWordlists
-                    cachedMode = isKidsMode
-                    return fallbackWordlists
+                    print("⚠️ Category '\(category)' has no words")
                 }
             }
             

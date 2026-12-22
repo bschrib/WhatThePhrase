@@ -128,8 +128,8 @@ struct SettingsView: View {
                             TextField("Enter duration", text: Binding(
                                 get: { String(timerDuration) },
                                 set: { input in
-                                    if let intValue = Int(input) {
-                                        timerDuration = intValue
+                                    if let intValue = Int(input), intValue > 0 {
+                                        timerDuration = min(intValue, RoundClock.maxDuration)
                                     }
                                 }
                             ))
