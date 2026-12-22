@@ -1,5 +1,5 @@
-- New difficulty setting for Kids Mode: Easy, Medium, and Hard
-- Easy mode uses simple, short words for younger kids
-- Hard mode adds extra challenge with a broader word pool
-- Difficulty picker appears in Settings when Kids Mode is enabled
-- Setting persists between sessions
+- Kids Mode on Easy now uses the simple word lists made for younger kids, and Random works there too
+- Alcohol words no longer show up in Kids Mode on Hard
+- The same word no longer appears twice in a list
+- The round timer keeps real time, even while you scroll or leave the app
+- The longest round is now one hour, and very large numbers no longer crash the app
