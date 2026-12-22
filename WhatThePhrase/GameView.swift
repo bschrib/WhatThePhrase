@@ -3,11 +3,14 @@ import AVFoundation
 
 /// Tracks a round against the wall clock, so missed timer ticks don't stretch it.
 struct RoundClock {
+    /// The longest round allowed, in seconds.
+    static let maxDuration = 3600
+
     private let duration: Int
     private let deadline: Date
 
     init(duration: Int, now: Date) {
-        self.duration = duration > 0 ? duration : 60
+        self.duration = duration > 0 ? min(duration, Self.maxDuration) : 60
         self.deadline = now.addingTimeInterval(TimeInterval(self.duration))
     }
 

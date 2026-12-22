@@ -129,7 +129,7 @@ struct SettingsView: View {
                                 get: { String(timerDuration) },
                                 set: { input in
                                     if let intValue = Int(input), intValue > 0 {
-                                        timerDuration = intValue
+                                        timerDuration = min(intValue, RoundClock.maxDuration)
                                     }
                                 }
                             ))
