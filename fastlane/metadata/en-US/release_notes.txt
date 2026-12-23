@@ -1,5 +1,1 @@
-- Kids Mode on Easy now uses the simple word lists made for younger kids, and Random works there too
-- Alcohol words no longer show up in Kids Mode on Hard
-- The same word no longer appears twice in a list
-- The round timer keeps real time, even while you scroll or leave the app
-- The longest round is now one hour, and very large numbers no longer crash the app
+- Clearing the round length in Settings no longer leaves you with a round of a few seconds. An empty field keeps your last length

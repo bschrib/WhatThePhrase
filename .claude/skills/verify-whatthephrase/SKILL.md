@@ -46,7 +46,7 @@ Read the [feature map](features/README.md) and work through the files your task 
 - While a sheet is open, the home screen's elements stay in the list behind it. If a label appears twice, use `tapat`.
 - Sheets slide in. Wait a second after opening one, or the next tap is lost.
 - To close a sheet with a swipe, start on its title bar: `axe swipe --start-x 200 --start-y 150 --end-x 200 --end-y 800`.
-- The iPhone app is portrait only. It rotates on an iPad: `WTP_QA_DEVICE="iPad Pro 11-inch (M4)"`.
+- The iPhone app is portrait only. It rotates on an iPad: `WTP_QA_DEVICE="iPad Pro 11-inch (M5)"`.
 - Each switch is listed twice. Use the one with an id.
 - Tool calls take time. Put timing-sensitive steps in one shell command and measure with `date +%s`.
 - `launch -timerDuration 10` gives short rounds when the duration is not what you are checking. It overrides the saved setting until the next launch, so never use it to check settings.

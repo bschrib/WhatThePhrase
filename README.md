@@ -333,6 +333,7 @@ WhatThePhrase/
 │   └── WhatThePhrase.swift     # App entry point
 ├── WhatThePhrase.xcodeproj/    # Xcode project
 ├── WhatThePhraseTests/         # Unit tests
+├── .claude/skills/verify-whatthephrase/  # How an agent plays the app before a release
 ├── WhatThePhraseUITests/       # UI tests
 ├── fastlane/                   # Fastlane configuration
 │   ├── Fastfile                # Lane definitions
@@ -394,6 +395,12 @@ Unit tests are in `WhatThePhraseTests/`. New files in that folder are compiled a
 xcodebuild test -project WhatThePhrase.xcodeproj -scheme WhatThePhrase \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -only-testing:WhatThePhraseTests
 ```
+
+### Playing the App
+
+`.claude/skills/verify-whatthephrase/` tells a coding agent how to play the app like a player would and report what breaks. In Claude Code, run `/verify-whatthephrase` before a release. It needs Xcode, [axe](https://github.com/cameroncooke/AXe) and `jq`, uses its own throwaway simulator, and keeps Firebase off. Screenshots and the report land in `~/.local/state/verify-whatthephrase/evidence/`.
+
+To play by hand with the same guards, run `.claude/skills/verify-whatthephrase/scripts/qa.sh help`.
 
 ### UI Testing with Maestro
 
