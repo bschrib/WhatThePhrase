@@ -122,6 +122,7 @@ bundle exec fastlane screenshots  # runs screenshot tests
 
 ### Playing the app in a simulator by hand
 
+- Use the `verify-whatthephrase` skill in `.claude/skills/`. It builds, launches with Firebase off, drives the app and keeps screenshots. Update its feature map in the same pull request as a screen change
 - A normal launch sends events to the production Firebase project. `FirebaseDelegate.swift` skips Firebase when a class named `XCTestCase` exists, so launch with a small dylib that defines one: `SIMCTL_CHILD_DYLD_INSERT_LIBRARIES=<dylib> xcrun simctl launch ...`
 - The console logs every word drawn. Capture it with `simctl launch --console-pty`
 
@@ -129,6 +130,7 @@ bundle exec fastlane screenshots  # runs screenshot tests
 
 - `RoundClock` in `GameView.swift` counts against a real deadline. Do not count timer ticks: they stop while the player scrolls and in the background
 - Rounds last 1 to 3600 seconds. 0 or less means 60
+- The duration field in Settings saves when the player leaves it, not on every keystroke: clearing "60" passes through "6"
 - Kids mode removes the words in `alcoholicDrinks` (`RequestManager.swift`) from every list. Add new ones there
 
 ## Git / SSH
@@ -152,6 +154,7 @@ SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.s
 - `WhatThePhrase/Assets/WordLists/` — bundled JSON word lists
 - `WhatThePhraseTests/` — unit tests
 - `WhatThePhraseUITests/` — XCUITest suite
+- `.claude/skills/verify-whatthephrase/` — how an agent plays the app before a release
 - `fastlane/` — Fastfile, Snapfile, SnapshotHelper
 - `.maestro/` — Maestro UI test flows
 - `fastlane.op` — 1Password secret references for CI/deploy

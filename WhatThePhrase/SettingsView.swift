@@ -9,6 +9,23 @@ struct SettingsView: View {
 
     @Environment(\.dismiss) var dismiss
 
+    /// Text of an unfinished duration edit; nil when there is none.
+    @State private var durationDraft: String? = nil
+    @FocusState private var isDurationFocused: Bool
+
+    /// The round length a finished edit stands for, or nil if it should be ignored.
+    static func duration(from input: String) -> Int? {
+        guard let intValue = Int(input), intValue > 0 else { return nil }
+        return min(intValue, RoundClock.maxDuration)
+    }
+
+    private func commitDuration() {
+        if let duration = durationDraft.flatMap(Self.duration(from:)) {
+            timerDuration = duration
+        }
+        durationDraft = nil
+    }
+
     private var difficultyDescription: String {
         switch kidsDifficulty {
         case .easy: return "Short, simple words for younger kids"
@@ -19,6 +36,7 @@ struct SettingsView: View {
 
     func resetToDefaultSettings() {
         playAsTeams = true
+        durationDraft = nil
         timerDuration = 60
         isKidsMode = false
         kidsDifficulty = .medium
@@ -126,14 +144,16 @@ struct SettingsView: View {
                                 .foregroundColor(.primary)
                             
                             TextField("Enter duration", text: Binding(
-                                get: { String(timerDuration) },
-                                set: { input in
-                                    if let intValue = Int(input), intValue > 0 {
-                                        timerDuration = min(intValue, RoundClock.maxDuration)
-                                    }
-                                }
+                                get: { durationDraft ?? String(timerDuration) },
+                                set: { durationDraft = $0 }
                             ))
                             .keyboardType(.numberPad)
+                            .focused($isDurationFocused)
+                            .onChange(of: isDurationFocused) { oldValue, newValue in
+                                if !newValue {
+                                    commitDuration()
+                                }
+                            }
                             .font(.title3)
                             .fontWeight(.semibold)
                             .padding(.horizontal, 20)
@@ -172,12 +192,15 @@ struct SettingsView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Done") {
+                        commitDuration()
                         dismiss()
                     }
                     .fontWeight(.semibold)
                 }
             }
         }
+        // Covers swiping the sheet away
+        .onDisappear(perform: commitDuration)
     }
 }
 
