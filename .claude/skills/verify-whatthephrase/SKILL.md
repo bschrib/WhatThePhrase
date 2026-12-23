@@ -14,6 +14,8 @@ qa=.claude/skills/verify-whatthephrase/scripts/qa.sh   # from the repo root
 $qa help
 ```
 
+For a shorter command use a function, `q() { $qa RUN "$@"; }`. A variable holding both words fails in zsh.
+
 Each run gets its own simulator, so several testers can play side by side. Never touch a simulator or a run that isn't yours.
 
 ## Must stay off
@@ -43,12 +45,15 @@ Read the [feature map](features/README.md) and work through the files your task 
 - `ui` lists what is on screen. `tap LABEL` and `tapid ID` are steadier than coordinates.
 - While a sheet is open, the home screen's elements stay in the list behind it. If a label appears twice, use `tapat`.
 - Sheets slide in. Wait a second after opening one, or the next tap is lost.
+- To close a sheet with a swipe, start on its title bar: `axe swipe --start-x 200 --start-y 150 --end-x 200 --end-y 800`.
+- The iPhone app is portrait only. It rotates on an iPad: `WTP_QA_DEVICE="iPad Pro 11-inch (M4)"`.
+- Each switch is listed twice. Use the one with an id.
 - Tool calls take time. Put timing-sensitive steps in one shell command and measure with `date +%s`.
 - `launch -timerDuration 10` gives short rounds when the duration is not what you are checking. It overrides the saved setting until the next launch, so never use it to check settings.
 
 ### Free play
 
-The map only covers what someone thought of. After it, spend about 10 minutes as an impatient player: fast taps, odd order, scrolling, rotating, sheets swiped half away, the app left and reopened mid-round. For every control that takes input, try the normal value, nothing at all, half an edit, the smallest, the largest and nonsense. After each one compare three things: what the screen shows, what `saved` says, and what the next round does.
+The map only covers what someone thought of. After it, spend about 10 minutes as an impatient player: fast taps, odd order, scrolling, sheets swiped half away, the app left and reopened mid-round. For every control that takes input, try the normal value, nothing at all, half an edit, the smallest, the largest and nonsense. After each one compare three things: what the screen shows, what `saved` says, and what the next round does.
 
 ## Evidence
 

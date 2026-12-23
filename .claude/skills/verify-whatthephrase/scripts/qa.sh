@@ -19,7 +19,7 @@ qa.sh RUN type TEXT | backspace [TIMES]     keys go to the focused field
 qa.sh RUN shot NAME         save a screenshot and print its path
 qa.sh RUN saved             settings the app has saved
 qa.sh RUN log               path of the app's console log
-qa.sh RUN axe COMMAND ...   anything else axe can do: swipe, drag, rotate, ...
+qa.sh RUN axe COMMAND ...   anything else axe can do: swipe, drag, touch, ...
 qa.sh RUN down              delete the simulator. Evidence stays
 HELP
 }
@@ -99,7 +99,7 @@ case $cmd in
   tap) axe tap --label "$1" --wait-timeout 5 --udid "$u" ;;
   tapid) axe tap --id "$1" --wait-timeout 5 --udid "$u" ;;
   tapat) axe tap -x "$1" -y "$2" --udid "$u" ;;
-  type) axe type "$1" --udid "$u" ;;
+  type) printf %s "$1" | axe type --stdin --udid "$u" ;;   # stdin, so text may start with a dash
   backspace) for _ in $(seq "${1:-1}"); do axe key 42 --udid "$u" >/dev/null; done ;;
   shot) xcrun simctl io "$u" screenshot "$out/$1.png" >/dev/null 2>&1; echo "$out/$1.png" ;;
   saved) # ask the simulator's settings service, because the file on disk lags behind

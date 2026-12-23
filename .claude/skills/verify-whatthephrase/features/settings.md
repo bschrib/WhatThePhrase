@@ -19,7 +19,7 @@ The player chooses teams or a single score, how long a round lasts, and Kids Mod
 Preconditions: `reset` then `launch`, so the defaults apply.
 
 1. `tapid settingsButton`. The duration field shows 60 and Play As Teams is on.
-2. Tap the duration field, `backspace` the old number, `type 90`, `tap Done`. Open a category: the clock shows 01:30.
+2. Tap the right end of the duration field with `tapat`, so the cursor lands after the number. It has no label or id, so take its position from `ui` (the only TextField). `backspace 4`, `type 90`, `tap Done`, which closes the sheet. Open a category: the clock shows 01:30.
 3. Open settings again. The field shows 90 and `saved` has `timerDuration` 90.
 4. `stop`, `launch`, open settings. The value is still there.
 5. Type a number above 3600. The field, `saved` and the next clock agree on 3600, shown as 60:00.
