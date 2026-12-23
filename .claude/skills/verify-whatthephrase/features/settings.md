@@ -31,5 +31,8 @@ Preconditions: `reset` then `launch`, so the defaults apply.
 ## Gotchas
 
 - The number pad has no Return key.
+- `backspace 4` clears up to four digits. Use a larger number after a longer entry.
+- A number with about 20 digits or more is ignored, not capped. The app can't read it as a number, and no player means it.
+- An edit is lost if the app is closed while the cursor is still in the field.
 - `backspace` deletes to the left of the cursor. Check the field with `ui` after it, because a tap can place the cursor in the middle.
 - `saved` lists only settings that were changed at least once.

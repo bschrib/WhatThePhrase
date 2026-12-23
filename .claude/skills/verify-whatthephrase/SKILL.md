@@ -40,12 +40,13 @@ Only one build can run at a time. With several testers, one person builds and th
 
 ## Drive
 
-Read the [feature map](features/README.md) and work through the files your task covers. For a release, cover all of them.
+Read the [feature map](features/README.md) and work through the files your task covers. For a release, cover all of them. The feature files leave out `$qa RUN` in front of each command.
 
 - `ui` lists what is on screen. `tap LABEL` and `tapid ID` are steadier than coordinates.
 - While a sheet is open, the home screen's elements stay in the list behind it. If a label appears twice, use `tapat`.
 - Sheets slide in. Wait a second after opening one, or the next tap is lost.
-- To close a sheet with a swipe, start on its title bar: `axe swipe --start-x 200 --start-y 150 --end-x 200 --end-y 800`.
+- Positions are in points, as `ui` prints them. A screenshot has three pixels to a point.
+- To close a sheet with a swipe, drag its top edge down: `axe swipe --start-x 200 --start-y 105 --end-x 200 --end-y 800` for Options and How To Play, `--start-y 150` for a game.
 - The iPhone app is portrait only. It rotates on an iPad: `WTP_QA_DEVICE="iPad Pro 11-inch (M5)"`.
 - Each switch is listed twice. Use the one with an id.
 - Tool calls take time. Put timing-sensitive steps in one shell command and measure with `date +%s`.

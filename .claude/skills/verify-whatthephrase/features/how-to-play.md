@@ -1,4 +1,4 @@
-# How to Play
+# How To Play
 
 A sheet that explains the rules, scoring, game modes and timer.
 
@@ -14,7 +14,7 @@ A sheet that explains the rules, scoring, game modes and timer.
 
 Preconditions: `launch`, on the home screen.
 
-1. `tapid infoButton`, then `shot info`. The page starts with "How to Play".
+1. `tapid infoButton`, then `shot info`. The page starts with "How To Play".
 2. Scroll to the end and take a second screenshot. Nothing is cut off.
 3. Compare each claim with the app: a correct guess earns 1 point, the default is 60 seconds, and settings change the duration.
 4. `tap Done`. The home screen is back.

@@ -29,6 +29,7 @@ Preconditions: `launch`, on the home screen, saved duration known (`saved`).
 
 ## Gotchas
 
+- For steps 6 to 8 use `launch -timerDuration 15`. To see when a round ended, note `date +%s` at Start and poll `ui` for "Time's Up!".
 - The first word after a list runs out is logged as "Reset used words and selected", not "Selected word".
 - Stop shows the same "Time's Up!" alert as the clock. That is how the app works today.
 - The buzzer can't be heard from here. Report it as UNTESTED.
